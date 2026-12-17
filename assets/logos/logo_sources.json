@@ -1,0 +1,30 @@
+{
+  "tbank": {
+    "filename": "tbank.svg",
+    "format": "SVG",
+    "source": "https://logo-teka.com/wp-content/uploads/2025/06/t-bank-logo-ru.svg",
+    "reference": "https://logo-teka.com/t-bank/",
+    "official": "https://www.tbank.ru/about/brand/"
+  },
+  "tsum": {
+    "filename": "tsum.svg",
+    "format": "SVG",
+    "source": "https://www.tsum.ru/static/media/logo.5e134.svg",
+    "reference": "https://www.tsum.ru/",
+    "official": "https://www.tsum.ru/"
+  },
+  "ozon": {
+    "filename": "ozon.svg",
+    "format": "SVG",
+    "source": "https://logo-teka.com/wp-content/uploads/2025/06/ozon-logo.svg",
+    "reference": "https://logo-teka.com/ozon/",
+    "official": "https://brandlab.ozon.ru/"
+  },
+  "beeline": {
+    "filename": "beeline.svg",
+    "format": "SVG",
+    "source": "https://static.beeline.ru/upload/images/b2c/bee-logo/beeline_logo.svg",
+    "reference": "https://beeline.ru/",
+    "official": "https://beeline.ru/"
+  }
+}
