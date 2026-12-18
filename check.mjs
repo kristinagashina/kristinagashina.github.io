@@ -116,6 +116,17 @@ for(const file of readdirSync('.').filter(x=>x === 'index.html')){
       assert(await evaluate(`[...document.querySelectorAll('.nodes button')].every(b=>{
         document.querySelector('[aria-controls="'+b.closest('.project').id+'"]').click();
         if(!b.offsetWidth || document.documentElement.scrollWidth>innerWidth) return false;
+        if(innerWidth<=760){
+          const tabs=[...document.querySelectorAll('#lab [role=tab]')];
+          if(tabs.some(t=>t.offsetTop!==tabs[0].offsetTop)) return false;
+          if(b.ariaExpanded==='true') b.click();
+          b.click();
+          if(!b.nextElementSibling.offsetHeight || b.closest('.nodes').querySelectorAll('[aria-expanded=true]').length!==1) return false;
+          b.click();
+          if(b.nextElementSibling.offsetHeight) return false;
+          b.click();
+          return b.ariaExpanded==='true' && !b.closest('.project').querySelector('.preview').offsetHeight;
+        }
         b.click();
         return b.ariaPressed==='true' && b.closest('.project').querySelector('.explanation').textContent===b.nextElementSibling.textContent;
       }) && document.querySelectorAll('.nodes button').length===12`));
@@ -152,7 +163,7 @@ for(const file of readdirSync('.').filter(x=>x === 'index.html')){
           await Promise.all([...document.images].filter(i=>i.src).map(i=>{i.loading='eager';return i.decode()}));
         })()`);
         assert(await evaluate("[...document.querySelectorAll('#life figure img')].every(i=>i.naturalWidth>0)"));
-        for(const [name,selector] of [['site','body'],['life','#life'],['education-closed','.education'],['education-open','.education'],['cover','header'],['expertise','#about'],['cases','#cases'],['filter','#cases'],['analytics','#lab'],['contacts','#contact']]){
+        for(const [name,selector] of [['site','body'],['life','#life'],['education-closed','.education'],['education-open','.education'],['cover','header'],['expertise','#about'],['cases','#cases'],['filter','#cases'],['lab','#lab'],['analytics','#lab'],['contacts','#contact']]){
           if(name==='expertise') await evaluate("document.querySelector('.skills details').open=true");
           if(name==='cases') await evaluate("document.querySelector('.skills details').open=false;document.querySelector('[data-skill=Антифрод]').click();document.querySelector('#tbank-economics').open=true");
           if(name==='filter') await evaluate("document.querySelector('.trigger').click();document.querySelector('[data-skill=Монетизация]').click()");

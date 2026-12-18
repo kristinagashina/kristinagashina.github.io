@@ -147,13 +147,35 @@ function showCase() {
 }
 window.addEventListener('hashchange', showCase);
 
-for (const project of document.querySelectorAll('.project')) {
+const compactLab = matchMedia('(max-width:760px)');
+const shortLabels = ['Команда','Аналитика','Личные'];
+for (const [index,project] of document.querySelectorAll('.project').entries()) {
+  const tab = document.getElementById('tab-'+project.id);
+  const title = document.createElement('h3');
+  title.className = 'lab-title';
+  title.textContent = tab.textContent;
+  project.prepend(title);
   const buttons = [...project.querySelectorAll('.nodes button')];
   if (!buttons.length) continue;
   const note = project.querySelector('.explanation');
-  function select(button) {
+  let current = buttons[0];
+  function layout() {
+    tab.textContent = compactLab.matches ? shortLabels[index] || title.textContent : title.textContent;
+    title.hidden = !compactLab.matches;
+    buttons.forEach((button,i)=>{
+      const text = button.nextElementSibling;
+      text.id = project.id+'-detail-'+i;
+      button.removeAttribute(compactLab.matches ? 'aria-pressed' : 'aria-expanded');
+      if (compactLab.matches) button.setAttribute('aria-controls',text.id);
+      else button.removeAttribute('aria-controls');
+    });
+    select(current);
+  }
+  function select(button, toggle=false) {
+    const collapse = compactLab.matches && toggle && button.getAttribute('aria-expanded')==='true';
+    current = button;
     for (const other of button.closest('.nodes').querySelectorAll('button')) {
-      other.setAttribute('aria-pressed',String(other===button));
+      other.setAttribute(compactLab.matches ? 'aria-expanded' : 'aria-pressed',String(!collapse && other===button));
     }
     project.querySelectorAll('.example').forEach((example,i)=>{
       example.hidden = i !== Number(button===buttons.at(-1));
@@ -163,7 +185,7 @@ for (const project of document.querySelectorAll('.project')) {
     if (motion.matches) note.animate([{opacity:.3},{opacity:1}], {duration:300});
   }
   for (const button of buttons) {
-    button.addEventListener('click',()=>select(button));
+    button.addEventListener('click',()=>select(button,true));
     button.addEventListener('keydown',event=>{
       const delta = {ArrowRight:1,ArrowDown:1,ArrowUp:-1,ArrowLeft:-1}[event.key];
       if (!delta) return;
@@ -173,7 +195,8 @@ for (const project of document.querySelectorAll('.project')) {
       select(next);
     });
   }
-  select(buttons[0]);
+  compactLab.addEventListener('change',layout);
+  layout();
   project.classList.add('ready');
 }
 
