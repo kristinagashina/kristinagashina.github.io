@@ -355,6 +355,7 @@ details[open] .disclose:before{content:'−'}
 #contact a:is(:hover,:active){background:var(--rose);color:var(--ink)}
 #contact a:first-child:is(:hover,:active){background:var(--accent);color:white}
 #contact a:is(:hover,:focus-visible) .arrow{transform:translate(3px,-3px)}
+#contact a[download]:is(:hover,:focus-visible) .arrow{transform:translateY(3px)}
 #contact a:focus-visible{outline:3px solid var(--butter);outline-offset:5px}
 @media(prefers-reduced-motion:no-preference){
 #contact .arrow,.trigger:after{transition:transform .2s}

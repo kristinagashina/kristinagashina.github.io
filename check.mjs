@@ -86,7 +86,9 @@ for(const file of readdirSync('.').filter(x=>x === 'index.html')){
         reset.click();
         document.querySelector('h1').click();
         if(!panel.hidden || tabs.some(t=>t.disabled)||document.querySelectorAll('.achievement:not([hidden])').length!==7) return false;
-        if(![...document.querySelectorAll('#contact a')].every(a=>a.target==='_blank' && a.rel==='noopener noreferrer' && a.querySelectorAll('svg').length===2 && a.offsetHeight>=44)) return false;
+        const resume=document.querySelector('#contact a[download]');
+        if(!resume || resume.type!=='application/pdf' || resume.offsetHeight<44 || resume.getBoundingClientRect().right>innerWidth) return false;
+        if(![...document.querySelectorAll('#contact a:not([download])')].every(a=>a.target==='_blank' && a.rel==='noopener noreferrer' && a.querySelectorAll('svg').length===2 && a.offsetHeight>=44)) return false;
         const photos=document.querySelectorAll('#life figure a');
         if(photos.length!==5) return false;
         photos[0].click();

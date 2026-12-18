@@ -40,6 +40,11 @@ class SiteTest(unittest.TestCase):
                 if anchor:
                     self.assertEqual(Page(target).ids.count(anchor), 1, link)
 
+    def test_resume_download(self):
+        pdf = root / 'Kristina_Gashina_CV.pdf'
+        self.assertTrue(pdf.read_bytes().startswith(b'%PDF-'))
+        self.assertIn(f'href="{pdf.name}" download type="application/pdf"', pages[0].read_text())
+
     def test_contacts(self):
         for path in pages:
             links = Page(path).links
@@ -138,11 +143,11 @@ class SiteTest(unittest.TestCase):
         import json
         site = root
         data = json.loads((root / 'content.json').read_text())
-        expected = {'index.html','menu.js','style.css','portrait.jpg'}
+        expected = {'Kristina_Gashina_CV.pdf','index.html','menu.js','style.css','portrait.jpg'}
         expected.update(c['logo'] for c in data['companies'].values())
         for photo in data['personalGallery']:
             expected.update([photo['src'],photo['src'].replace('.jpg','-540.jpg')])
         actual = {str(p.relative_to(site)) for p in site.rglob('*')
-                  if p.is_file() and p.suffix in {'.html','.css','.js','.jpg','.svg'}
+                  if p.is_file() and p.suffix in {'.html','.css','.js','.jpg','.svg','.pdf'}
                   and 'screenshots' not in p.parts}
         self.assertEqual(expected, actual)
