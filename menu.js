@@ -148,7 +148,7 @@ function showCase() {
 window.addEventListener('hashchange', showCase);
 
 const compactLab = matchMedia('(max-width:760px)');
-const shortLabels = ['Команда','Аналитика','Личные'];
+const shortLabels = ['Delivery','Аналитика','Личные проекты'];
 for (const [index,project] of document.querySelectorAll('.project').entries()) {
   const tab = document.getElementById('tab-'+project.id);
   const title = document.createElement('h3');

@@ -118,7 +118,8 @@ for(const file of readdirSync('.').filter(x=>x === 'index.html')){
         if(!b.offsetWidth || document.documentElement.scrollWidth>innerWidth) return false;
         if(innerWidth<=760){
           const tabs=[...document.querySelectorAll('#lab [role=tab]')];
-          if(tabs.some(t=>t.offsetTop!==tabs[0].offsetTop)) return false;
+          if(tabs.map(t=>t.textContent).join('|')!=='Delivery|Аналитика|Личные проекты') return false;
+          if(tabs.some(t=>t.offsetTop!==tabs[0].offsetTop || t.scrollWidth>t.clientWidth || t.offsetHeight>44)) return false;
           if(b.ariaExpanded==='true') b.click();
           b.click();
           if(!b.nextElementSibling.offsetHeight || b.closest('.nodes').querySelectorAll('[aria-expanded=true]').length!==1) return false;

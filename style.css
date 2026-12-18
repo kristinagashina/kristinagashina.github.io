@@ -207,8 +207,8 @@ h1{font-size:clamp(60px,17vw,92px)}
 .tabs{grid-template-columns:1fr 1fr}
 .tabs button{font-size:16px}
 .tabs span{font-size:12px}
-#lab .tabs{gap:2px;padding:4px;background:#ffffff80;border-radius:18px}
-#lab .tabs button{padding:8px 0;min-height:44px;justify-content:center;font-size:clamp(13px,3.8vw,16px);border:0;border-radius:14px}
+#lab .tabs{grid-template-columns:1fr 1.24fr 1.85fr;gap:2px;padding:4px;background:#ffffff80;border-radius:18px}
+#lab .tabs button{padding:8px 0;min-height:44px;justify-content:center;font-size:clamp(13px,3.7vw,16px);border:0;border-radius:14px}
 #lab .tabs button:before{display:none}
 #lab .lab-title{font-size:20px;margin:6px 0 16px}
 .achievement summary{grid-template-columns:30px 1fr 20px}
